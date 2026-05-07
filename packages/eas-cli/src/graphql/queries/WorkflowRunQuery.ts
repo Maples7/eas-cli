@@ -16,7 +16,57 @@ import {
 import { WorkflowJobFragmentNode } from '../types/WorkflowJob';
 import { WorkflowRunFragmentNode } from '../types/WorkflowRun';
 
+export type ExpoGoRepackInput = {
+  appId: string;
+  ascAppId: string;
+  bundleId: string;
+  appName?: string;
+  sdkVersion?: string;
+};
+
+export type ExpoGoProjectFile = {
+  fileName: string;
+  fileContents: string;
+};
+
+export type ExpoGoProjectConfiguration = {
+  files: ExpoGoProjectFile[];
+  sdkVersion: string;
+};
+
 export const WorkflowRunQuery = {
+  async expoGoRepackConfigurationAsync(
+    graphqlClient: ExpoGraphqlClient,
+    input: ExpoGoRepackInput
+  ): Promise<ExpoGoProjectConfiguration> {
+    const data = await withErrorHandlingAsync(
+      graphqlClient
+        .query<
+          { expoGoBuild: { repackConfiguration: ExpoGoProjectConfiguration } },
+          { input: ExpoGoRepackInput }
+        >(
+          /* eslint-disable graphql/template-strings */
+          gql`
+            query ExpoGoRepackConfiguration($input: ExpoGoRepackInput!) {
+              expoGoBuild {
+                repackConfiguration(input: $input) {
+                  sdkVersion
+                  files {
+                    fileName
+                    fileContents
+                  }
+                }
+              }
+            }
+          `,
+          /* eslint-enable graphql/template-strings */
+          { input },
+          { requestPolicy: 'network-only' }
+        )
+        .toPromise()
+    );
+    return data.expoGoBuild.repackConfiguration;
+  },
   async byIdAsync(
     graphqlClient: ExpoGraphqlClient,
     workflowRunId: string,
