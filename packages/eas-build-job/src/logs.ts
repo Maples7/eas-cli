@@ -36,6 +36,7 @@ export enum BuildPhase {
   // ANDROID
   FIX_GRADLEW = 'FIX_GRADLEW',
   RUN_GRADLEW = 'RUN_GRADLEW',
+  PARSE_GRADLE_BUILD_TRACE = 'PARSE_GRADLE_BUILD_TRACE',
 
   // IOS
   INSTALL_PODS = 'INSTALL_PODS',
@@ -104,6 +105,7 @@ export const buildPhaseDisplayName: Record<BuildPhase, string> = {
   // ANDROID
   [BuildPhase.FIX_GRADLEW]: 'Fix gradlew',
   [BuildPhase.RUN_GRADLEW]: 'Run gradlew',
+  [BuildPhase.PARSE_GRADLE_BUILD_TRACE]: 'Analyze build performance',
 
   // IOS
   [BuildPhase.INSTALL_PODS]: 'Install pods',
@@ -169,6 +171,7 @@ export const buildPhaseWebsiteId: Record<BuildPhase, string> = {
   // ANDROID
   [BuildPhase.FIX_GRADLEW]: 'fix-gradlew',
   [BuildPhase.RUN_GRADLEW]: 'run-gradlew',
+  [BuildPhase.PARSE_GRADLE_BUILD_TRACE]: 'parse-gradle-build-trace',
 
   // IOS
   [BuildPhase.INSTALL_PODS]: 'install-pods',
